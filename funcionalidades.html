@@ -1,0 +1,1049 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Funcionalidades - Manual IFShop</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        /* Estilos específicos para a página de funcionalidades */
+        .screenshot-mockup {
+            background: #f8f9fa;
+            border-radius: 10px;
+            padding: 20px;
+            margin: 15px 0;
+            border: 1px solid #dee2e6;
+            position: relative;
+            min-height: 300px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .mockup-phone {
+            width: 300px;
+            height: 600px;
+            background: white;
+            border-radius: 30px;
+            padding: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            position: relative;
+            border: 5px solid #333;
+        }
+        
+        .mockup-desktop {
+            width: 100%;
+            max-width: 800px;
+            background: white;
+            border-radius: 10px;
+            padding: 10px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            position: relative;
+            border: 1px solid #dee2e6;
+        }
+        
+        .mockup-title-bar {
+            background: #f1f3f4;
+            padding: 10px;
+            border-radius: 5px 5px 0 0;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 10px;
+        }
+        
+        .mockup-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            display: inline-block;
+        }
+        
+        .dot-red { background: #ff5f56; }
+        .dot-yellow { background: #ffbd2e; }
+        .dot-green { background: #27c93f; }
+        
+        .feature-video {
+            width: 100%;
+            max-width: 800px;
+            height: 450px;
+            background: #1a1a1a;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            margin: 20px auto;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .video-placeholder {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 20px;
+        }
+        
+        .step-indicator {
+            display: flex;
+            justify-content: center;
+            margin: 30px 0;
+            gap: 10px;
+        }
+        
+        .step-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: #dee2e6;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .step-dot.active {
+            background: var(--ifshop-primary);
+            transform: scale(1.2);
+        }
+        
+        .step-dot.warning {
+            background: var(--ifshop-warning);
+        }
+        
+        .comparison-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+        
+        .comparison-table th,
+        .comparison-table td {
+            padding: 12px;
+            text-align: left;
+            border-bottom: 1px solid #dee2e6;
+        }
+        
+        .comparison-table th {
+            background: var(--ifshop-light);
+            color: var(--ifshop-primary);
+            font-weight: 600;
+        }
+        
+        .comparison-table tr:hover {
+            background: #f8f9fa;
+        }
+        
+        .feature-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            margin: 2px;
+        }
+        
+        .badge-new {
+            background: #d4edda;
+            color: #155724;
+        }
+        
+        .badge-updated {
+            background: #fff3cd;
+            color: #856404;
+        }
+        
+        .badge-popular {
+            background: #d1ecf1;
+            color: #0c5460;
+        }
+        
+        .feature-filter {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin: 20px 0;
+        }
+        
+        .filter-btn {
+            padding: 8px 16px;
+            border: 2px solid #dee2e6;
+            background: white;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: 500;
+        }
+        
+        .filter-btn:hover,
+        .filter-btn.active {
+            border-color: var(--ifshop-primary);
+            background: var(--ifshop-light);
+            color: var(--ifshop-primary);
+        }
+        
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 20px;
+            margin: 30px 0;
+        }
+        
+        .feature-item {
+            padding: 20px;
+            border-radius: 10px;
+            background: white;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            transition: all 0.3s;
+            border-left: 4px solid var(--ifshop-primary);
+        }
+        
+        .feature-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 15px rgba(0,0,0,0.15);
+        }
+        
+        .feature-item.warning {
+            border-left-color: var(--ifshop-warning);
+        }
+        
+        .feature-icon-container {
+            width: 60px;
+            height: 60px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 15px;
+            background: var(--ifshop-light);
+        }
+        
+        .feature-icon-container.warning {
+            background: var(--ifshop-warning-light);
+        }
+        
+        .download-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px 20px;
+            background: var(--ifshop-primary);
+            color: white;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s;
+            margin: 10px 0;
+        }
+        
+        .download-btn:hover {
+            background: var(--ifshop-dark);
+            color: white;
+            text-decoration: none;
+            transform: translateY(-2px);
+        }
+    </style>
+</head>
+<body>
+    <header class="ifshop-header sticky-top">
+        <div class="container">
+            <div class="d-flex align-items-center justify-content-between">
+                <div class="d-flex align-items-center">
+                    <div class="ifshop-logo d-flex align-items-center justify-content-center">
+                        <i class="bi bi-shop" style="font-size: 2.5rem; color: var(--ifshop-primary);"></i>
+                    </div>
+                    <a href="index.html" class="ifshop-title">IFShop Manual</a>
+                </div>
+                
+                <nav class="d-none d-md-flex">
+                    <a href="index.html" class="ifshop-nav-link">Início</a>
+                    <a href="introducao.html" class="ifshop-nav-link">Introdução</a>
+                    <a href="projeto.html" class="ifshop-nav-link">Projeto</a>
+                    <a href="publico.html" class="ifshop-nav-link">Público</a>
+                    <a href="funcionalidades.html" class="ifshop-nav-link active">Funcionalidades</a>
+                    <a href="contato.html" class="ifshop-nav-link">Contato</a>
+                </nav>
+                
+                <button class="btn-ifshop-warning d-md-none" type="button" data-bs-toggle="collapse" data-bs-target="#mobileMenu">
+                    <i class="bi bi-list"></i>
+                </button>
+            </div>
+            
+            <!-- Menu Mobile -->
+            <div class="collapse mt-3" id="mobileMenu">
+                <div class="d-flex flex-column">
+                    <a href="index.html" class="ifshop-nav-link mb-2">Início</a>
+                    <a href="introducao.html" class="ifshop-nav-link mb-2">Introdução</a>
+                    <a href="projeto.html" class="ifshop-nav-link mb-2">Projeto</a>
+                    <a href="publico.html" class="ifshop-nav-link mb-2">Público</a>
+                    <a href="funcionalidades.html" class="ifshop-nav-link mb-2 active">Funcionalidades</a>
+                    <a href="contato.html" class="ifshop-nav-link">Contato</a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="container my-5">
+        <nav aria-label="breadcrumb" class="mb-4">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a href="index.html">Início</a></li>
+                <li class="breadcrumb-item active">Funcionalidades</li>
+            </ol>
+        </nav>
+
+        <div class="row">
+            <div class="col-lg-8">
+                <h1 class="ifshop-section-title">Funcionalidades do <span class="ifshop-warning-text">IFShop</span></h1>
+                
+                <p class="lead mb-4">Explore todas as funcionalidades da plataforma IFShop através de screenshots, explicações detalhadas e tutoriais passo a passo.</p>
+                
+                <!-- Filtros de Funcionalidades -->
+                <div class="feature-filter mb-4">
+                    <button class="filter-btn active" data-filter="all">Todas</button>
+                    <button class="filter-btn" data-filter="comprador">Comprador</button>
+                    <button class="filter-btn" data-filter="vendedor">Vendedor</button>
+                    <button class="filter-btn" data-filter="administrador">Administrador</button>
+                    <button class="filter-btn" data-filter="mobile">Mobile</button>
+                </div>
+                
+                <!-- Badges de Status -->
+                <div class="mb-4">
+                    <span class="feature-badge badge-new"><i class="bi bi-star-fill"></i> Nova Funcionalidade</span>
+                    <span class="feature-badge badge-updated"><i class="bi bi-arrow-up-circle-fill"></i> Recentemente Atualizada</span>
+                    <span class="feature-badge badge-popular"><i class="bi bi-fire"></i> Mais Utilizada</span>
+                </div>
+                
+                <!-- Tabs de Navegação -->
+                <div class="ifshop-tabs">
+                    <button class="ifshop-tab active" data-tab="login">Login & Cadastro</button>
+                    <button class="ifshop-tab" data-tab="catalogo">Catálogo</button>
+                    <button class="ifshop-tab" data-tab="carrinho">Carrinho</button>
+                    <button class="ifshop-tab" data-tab="painel">Painéis</button>
+                    <button class="ifshop-tab" data-tab="mobile">Mobile</button>
+                </div>
+                
+                <!-- Tab 1: Login & Cadastro -->
+                <div class="tab-content active" id="tab-login">
+                    <div class="funcionalidade-step">
+                        <div class="funcionalidade-step-number warning">1</div>
+                        <div class="funcionalidade-step-content">
+                            <div class="d-flex justify-content-between align-items-start">
+                                <div>
+                                    <h4>Tela de Login</h4>
+                                    <span class="feature-badge badge-popular">Mais Utilizada</span>
+                                </div>
+                                <small class="text-muted">Categoria: <strong>Todos os usuários</strong></small>
+                            </div>
+                            
+                            <p>Acesso seguro à plataforma com autenticação institucional. Os usuários podem fazer login utilizando suas credenciais ou criar uma conta específica para o IFShop.</p>
+                            
+                            <div class="screenshot-container">
+                                <div class="screenshot-placeholder">
+                                    <div class="mockup-desktop">
+                                        <div class="mockup-title-bar">
+                                            <span class="mockup-dot dot-red"></span>
+                                            <span class="mockup-dot dot-yellow"></span>
+                                            <span class="mockup-dot dot-green"></span>
+                                            <span style="flex: 1; text-align: center; font-weight: 500;">IFShop - Login</span>
+                                        </div>
+                                        <div style="padding: 40px; text-align: center;">
+                                            <div style="margin-bottom: 30px;">
+                                                <i class="bi bi-shop" style="font-size: 3rem; color: var(--ifshop-primary);"></i>
+                                                <h3 style="margin-top: 15px;">IFShop Login</h3>
+                                            </div>
+                                            <div style="max-width: 400px; margin: 0 auto;">
+                                                <div style="margin-bottom: 20px; text-align: left;">
+                                                    <label style="display: block; margin-bottom: 5px; font-weight: 500;">Email</label>
+                                                    <div style="padding: 10px; border: 1px solid #dee2e6; border-radius: 5px; background: #f8f9fa;">
+                                                        usuario@ifrn.edu.br
+                                                    </div>
+                                                </div>
+                                                <div style="margin-bottom: 20px; text-align: left;">
+                                                    <label style="display: block; margin-bottom: 5px; font-weight: 500;">Senha</label>
+                                                    <div style="padding: 10px; border: 1px solid #dee2e6; border-radius: 5px; background: #f8f9fa;">
+                                                        ••••••••
+                                                    </div>
+                                                </div>
+                                                <button style="width: 100%; padding: 12px; background: var(--ifshop-primary); color: white; border: none; border-radius: 5px; font-weight: 500;">
+                                                    Entrar
+                                                </button>
+                                                <div style="margin-top: 15px; font-size: 0.9rem;">
+                                                    <a href="#" style="color: var(--ifshop-primary);">Esqueci minha senha</a>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="screenshot-caption screenshot-caption-warning">
+                                    <i class="bi bi-info-circle me-2"></i> Tela de login do IFShop - Versão Desktop
+                                </div>
+                            </div>
+                            
+                            <div class="row mt-4">
+                                <div class="col-md-4">
+                                    <div class="feature-item">
+                                        <div class="feature-icon-container">
+                                            <i class="bi bi-key-fill text-primary" style="font-size: 1.5rem;"></i>
+                                        </div>
+                                        <h6>Recuperação de Senha</h6>
+                                        <p class="small">Sistema de recuperação integrado com envio de email</p>
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="feature-item warning">
+                                        <div class="feature-icon-container warning">
+                                            <i class="bi bi-shield-check" style="font-size: 1.5rem;"></i>
+                                        </div>
+                                        <h6>Segurança</h6>
+                                        <p class="small">Autenticação segura com criptografia de dados</p>
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="feature-item">
+                                        <div class="feature-icon-container">
+                                            <i class="bi bi-person-plus-fill text-primary" style="font-size: 1.5rem;"></i>
+                                        </div>
+                                        <h6>Cadastro Rápido</h6>
+                                        <p class="small">Processo simplificado em apenas 3 passos</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="funcionalidade-step">
+                        <div class="funcionalidade-step-number">2</div>
+                        <div class="funcionalidade-step-content">
+                            <h4>Processo de Cadastro</h4>
+                            
+                            <p>Processo simplificado de cadastro com validação em tempo real. Os usuários podem se registrar como compradores ou solicitar acesso como vendedores.</p>
+                            
+                            <div class="step-indicator">
+                                <div class="step-dot active"></div>
+                                <div class="step-dot"></div>
+                                <div class="step-dot"></div>
+                                <div class="step-dot warning"></div>
+                            </div>
+                            
+                            <div class="screenshot-mockup">
+                                <div style="text-align: center; width: 100%;">
+                                    <h5>Passo 1: Informações Básicas</h5>
+                                    <p class="text-muted">Preencha seus dados pessoais e de contato</p>
+                                    <div style="max-width: 400px; margin: 20px auto;">
+                                        <div style="background: white; padding: 20px; border-radius: 8px; box-shadow: 0 2px 10px rgba(0,0,0,0.1);">
+                                            <div style="margin-bottom: 15px;">
+                                                <div style="height: 10px; background: #e9ecef; border-radius: 5px; margin-bottom: 20px;"></div>
+                                                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 15px;">
+                                                    <div style="height: 35px; background: #e9ecef; border-radius: 5px;"></div>
+                                                    <div style="height: 35px; background: #e9ecef; border-radius: 5px;"></div>
+                                                </div>
+                                                <div style="height: 35px; background: #e9ecef; border-radius: 5px; margin-bottom: 15px;"></div>
+                                                <div style="height: 35px; background: var(--ifshop-primary); border-radius: 5px;"></div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Tab 2: Catálogo -->
+                <div class="tab-content" id="tab-catalogo">
+                    <div class="funcionalidade-step">
+                        <div class="funcionalidade-step-number warning">1</div>
+                        <div class="funcionalidade-step-content">
+                            <div class="d-flex justify-content-between align-items-start">
+                                <div>
+                                    <h4>Página Inicial do Catálogo</h4>
+                                    <span class="feature-badge badge-new">Nova Interface</span>
+                                </div>
+                                <small class="text-muted">Categoria: <strong>Comprador</strong></small>
+                            </div>
+                            
+                            <p>Interface intuitiva com listagem de produtos organizados por categorias. Os usuários podem visualizar camisetas disponíveis, filtrar por turma, curso ou preço.</p>
+                            
+                            <div class="screenshot-container">
+                                <div class="screenshot-placeholder">
+                                    <div style="width: 100%; max-width: 800px; background: white; border-radius: 8px; padding: 20px;">
+                                        <!-- Header do catálogo -->
+                                        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; padding-bottom: 15px; border-bottom: 2px solid var(--ifshop-light);">
+                                            <h4 style="margin: 0; color: var(--ifshop-primary);">Catálogo de Camisetas</h4>
+                                            <div style="display: flex; gap: 10px;">
+                                                <div style="padding: 8px 15px; background: #f8f9fa; border-radius: 20px; font-size: 0.9rem;">
+                                                    <i class="bi bi-filter"></i> Filtros
+                                                </div>
+                                                <div style="padding: 8px 15px; background: var(--ifshop-primary); color: white; border-radius: 20px; font-size: 0.9rem;">
+                                                    <i class="bi bi-search"></i> Buscar
+                                                </div>
+                                            </div>
+                                        </div>
+                                        
+                                        <!-- Produtos em grid -->
+                                        <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px;">
+                                            <!-- Produto 1 -->
+                                            <div style="border: 1px solid #e9ecef; border-radius: 8px; overflow: hidden;">
+                                                <div style="height: 150px; background: linear-gradient(135deg, #0066cc, #3399ff); display: flex; align-items: center; justify-content: center;">
+                                                    <i class="bi bi-tshirt" style="font-size: 3rem; color: white;"></i>
+                                                </div>
+                                                <div style="padding: 15px;">
+                                                    <h6 style="margin: 0 0 5px 0;">Camiseta IFRN 2024</h6>
+                                                    <p style="font-size: 0.85rem; color: #6c757d; margin: 0 0 10px 0;">Curso: Informática</p>
+                                                    <div style="display: flex; justify-content: space-between; align-items: center;">
+                                                        <span style="font-weight: bold; color: var(--ifshop-primary);">R$ 45,00</span>
+                                                        <button style="padding: 5px 15px; background: var(--ifshop-warning); border: none; border-radius: 15px; font-size: 0.85rem;">
+                                                            <i class="bi bi-cart-plus"></i>
+                                                        </button>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            
+                                            <!-- Produto 2 -->
+                                            <div style="border: 1px solid #e9ecef; border-radius: 8px; overflow: hidden;">
+                                                <div style="height: 150px; background: linear-gradient(135deg, #ffc107, #ffdb58); display: flex; align-items: center; justify-content: center;">
+                                                    <i class="bi bi-tshirt" style="font-size: 3rem; color: #212529;"></i>
+                                                </div>
+                                                <div style="padding: 15px;">
+                                                    <h6 style="margin: 0 0 5px 0;">Camiseta Formatura</h6>
+                                                    <p style="font-size: 0.85rem; color: #6c757d; margin: 0 0 10px 0;">Turma: 2024.1</p>
+                                                    <div style="display: flex; justify-content: space-between; align-items: center;">
+                                                        <span style="font-weight: bold; color: var(--ifshop-primary);">R$ 50,00</span>
+                                                        <button style="padding: 5px 15px; background: var(--ifshop-warning); border: none; border-radius: 15px; font-size: 0.85rem;">
+                                                            <i class="bi bi-cart-plus"></i>
+                                                        </button>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            
+                                            <!-- Produto 3 -->
+                                            <div style="border: 1px solid #e9ecef; border-radius: 8px; overflow: hidden;">
+                                                <div style="height: 150px; background: linear-gradient(135deg, #28a745, #20c997); display: flex; align-items: center; justify-content: center;">
+                                                    <i class="bi bi-tshirt" style="font-size: 3rem; color: white;"></i>
+                                                </div>
+                                                <div style="padding: 15px;">
+                                                    <h6 style="margin: 0 0 5px 0;">Camiseta Esportiva</h6>
+                                                    <p style="font-size: 0.85rem; color: #6c757d; margin: 0 0 10px 0;">Tamanho: P, M, G</p>
+                                                    <div style="display: flex; justify-content: space-between; align-items: center;">
+                                                        <span style="font-weight: bold; color: var(--ifshop-primary);">R$ 40,00</span>
+                                                        <button style="padding: 5px 15px; background: var(--ifshop-warning); border: none; border-radius: 15px; font-size: 0.85rem;">
+                                                            <i class="bi bi-cart-plus"></i>
+                                                        </button>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="screenshot-caption">
+                                    <i class="bi bi-grid-3x3-gap me-2"></i> Visualização em grade dos produtos disponíveis no catálogo
+                                </div>
+                            </div>
+                            
+                            <!-- Comparação entre Visualizações -->
+                            <h5 class="mt-4">Tipos de Visualização</h5>
+                            <table class="comparison-table">
+                                <thead>
+                                    <tr>
+                                        <th>Visualização</th>
+                                        <th>Descrição</th>
+                                        <th>Recomendado para</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td><strong>Grade</strong></td>
+                                        <td>Visualização padrão em cards organizados</td>
+                                        <td>Navegação rápida</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Lista</strong></td>
+                                        <td>Lista vertical com detalhes expandidos</td>
+                                        <td>Comparação detalhada</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Destaques</strong></td>
+                                        <td>Produtos em destaque em carrossel</td>
+                                        <td>Promoções e novidades</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Tab 3: Carrinho -->
+                <div class="tab-content" id="tab-carrinho">
+                    <div class="funcionalidade-step">
+                        <div class="funcionalidade-step-number">1</div>
+                        <div class="funcionalidade-step-content">
+                            <div class="d-flex justify-content-between align-items-start">
+                                <div>
+                                    <h4>Carrinho de Compras</h4>
+                                    <span class="feature-badge badge-popular">Mais Utilizada</span>
+                                </div>
+                                <small class="text-muted">Categoria: <strong>Comprador</strong></small>
+                            </div>
+                            
+                            <p>Interface do carrinho onde os usuários podem revisar itens selecionados, alterar quantidades e visualizar o total da compra.</p>
+                            
+                            <div class="row">
+                                <div class="col-md-8">
+                                    <div class="screenshot-mockup">
+                                        <div style="width: 100%; background: white; padding: 20px; border-radius: 8px;">
+                                            <h5 style="margin-bottom: 20px; color: var(--ifshop-primary);">Seu Carrinho</h5>
+                                            
+                                            <!-- Item do carrinho -->
+                                            <div style="display: flex; justify-content: space-between; align-items: center; padding: 15px; border: 1px solid #e9ecef; border-radius: 8px; margin-bottom: 15px;">
+                                                <div style="display: flex; align-items: center; gap: 15px;">
+                                                    <div style="width: 60px; height: 60px; background: var(--ifshop-light); border-radius: 8px; display: flex; align-items: center; justify-content: center;">
+                                                        <i class="bi bi-tshirt" style="font-size: 1.5rem; color: var(--ifshop-primary);"></i>
+                                                    </div>
+                                                    <div>
+                                                        <h6 style="margin: 0;">Camiseta IFRN 2024</h6>
+                                                        <p style="margin: 0; font-size: 0.9rem; color: #6c757d;">Tamanho: M | Cor: Azul</p>
+                                                    </div>
+                                                </div>
+                                                <div style="text-align: right;">
+                                                    <div style="font-weight: bold; color: var(--ifshop-primary); margin-bottom: 5px;">R$ 45,00</div>
+                                                    <div style="display: flex; align-items: center; gap: 10px;">
+                                                        <button style="width: 30px; height: 30px; border: 1px solid #dee2e6; background: white; border-radius: 50%;">-</button>
+                                                        <span style="font-weight: bold;">1</span>
+                                                        <button style="width: 30px; height: 30px; border: 1px solid #dee2e6; background: var(--ifshop-primary); color: white; border-radius: 50%;">+</button>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            
+                                            <!-- Resumo do pedido -->
+                                            <div style="background: #f8f9fa; padding: 15px; border-radius: 8px; margin-top: 20px;">
+                                                <h6 style="margin-bottom: 15px;">Resumo do Pedido</h6>
+                                                <div style="display: flex; justify-content: space-between; margin-bottom: 10px;">
+                                                    <span>Subtotal</span>
+                                                    <span>R$ 45,00</span>
+                                                </div>
+                                                <div style="display: flex; justify-content: space-between; margin-bottom: 10px;">
+                                                    <span>Entrega</span>
+                                                    <span>R$ 0,00</span>
+                                                </div>
+                                                <hr>
+                                                <div style="display: flex; justify-content: space-between; font-weight: bold; font-size: 1.1rem;">
+                                                    <span>Total</span>
+                                                    <span style="color: var(--ifshop-primary);">R$ 45,00</span>
+                                                </div>
+                                                <button style="width: 100%; padding: 12px; background: var(--ifshop-warning); color: #212529; border: none; border-radius: 8px; font-weight: bold; margin-top: 15px;">
+                                                    Finalizar Compra
+                                                </button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="feature-grid">
+                                        <div class="feature-item">
+                                            <div class="feature-icon-container">
+                                                <i class="bi bi-trash text-primary" style="font-size: 1.5rem;"></i>
+                                            </div>
+                                            <h6>Remover Itens</h6>
+                                            <p class="small">Remova produtos do carrinho com um clique</p>
+                                        </div>
+                                        <div class="feature-item warning">
+                                            <div class="feature-icon-container warning">
+                                                <i class="bi bi-arrow-clockwise" style="font-size: 1.5rem;"></i>
+                                            </div>
+                                            <h6>Atualizar Quantidade</h6>
+                                            <p class="small">Altere a quantidade de qualquer item</p>
+                                        </div>
+                                        <div class="feature-item">
+                                            <div class="feature-icon-container">
+                                                <i class="bi bi-heart text-primary" style="font-size: 1.5rem;"></i>
+                                            </div>
+                                            <h6>Salvar para Depois</h6>
+                                            <p class="small">Mova itens para sua lista de desejos</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Tab 4: Painéis -->
+                <div class="tab-content" id="tab-painel">
+                    <div class="funcionalidade-step">
+                        <div class="funcionalidade-step-number warning">1</div>
+                        <div class="funcionalidade-step-content">
+                            <div class="d-flex justify-content-between align-items-start">
+                                <div>
+                                    <h4>Dashboard do Vendedor</h4>
+                                    <span class="feature-badge badge-updated">Atualizado Recentemente</span>
+                                </div>
+                                <small class="text-muted">Categoria: <strong>Vendedor</strong></small>
+                            </div>
+                            
+                            <p>Painel administrativo onde os vendedores podem gerenciar produtos, visualizar pedidos e acompanhar vendas.</p>
+                            
+                            <div class="feature-video">
+                                <div class="video-placeholder">
+                                    <i class="bi bi-play-circle" style="font-size: 4rem; margin-bottom: 20px;"></i>
+                                    <h4>Demonstração do Painel</h4>
+                                    <p>[Vídeo tutorial do painel do vendedor]</p>
+                                    <a href="#" class="download-btn">
+                                        <i class="bi bi-download"></i> Baixar Tutorial PDF
+                                    </a>
+                                </div>
+                            </div>
+                            
+                            <div class="ifshop-highlight-warning">
+                                <h5><i class="bi bi-list-check me-2"></i> Funcionalidades do Painel do Vendedor</h5>
+                                <div class="row mt-3">
+                                    <div class="col-md-6">
+                                        <ul>
+                                            <li>Adicionar e editar produtos</li>
+                                            <li>Gerenciar estoque e preços</li>
+                                            <li>Upload de imagens dos produtos</li>
+                                        </ul>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <ul>
+                                            <li>Acompanhar status dos pedidos</li>
+                                            <li>Gerar relatórios de vendas</li>
+                                            <li>Visualizar histórico de transações</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Tab 5: Mobile -->
+                <div class="tab-content" id="tab-mobile">
+                    <div class="funcionalidade-step">
+                        <div class="funcionalidade-step-number">1</div>
+                        <div class="funcionalidade-step-content">
+                            <div class="d-flex justify-content-between align-items-start">
+                                <div>
+                                    <h4>Interface Mobile Responsiva</h4>
+                                    <span class="feature-badge badge-new">Nova Versão</span>
+                                </div>
+                                <small class="text-muted">Categoria: <strong>Mobile</strong></small>
+                            </div>
+                            
+                            <p>O IFShop foi desenvolvido com design responsivo, oferecendo uma experiência otimizada para dispositivos móveis.</p>
+                            
+                            <div class="screenshot-mockup">
+                                <div class="mockup-phone">
+                                    <!-- Barra de status do celular -->
+                                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px; font-size: 0.8rem;">
+                                        <span>9:41</span>
+                                        <div style="display: flex; gap: 3px;">
+                                            <i class="bi bi-wifi"></i>
+                                            <i class="bi bi-battery-full"></i>
+                                        </div>
+                                    </div>
+                                    
+                                    <!-- Conteúdo do app -->
+                                    <div style="text-align: center;">
+                                        <div style="background: linear-gradient(135deg, var(--ifshop-primary), var(--ifshop-dark)); padding: 20px; border-radius: 15px; color: white; margin-bottom: 20px;">
+                                            <i class="bi bi-shop" style="font-size: 2.5rem; margin-bottom: 10px;"></i>
+                                            <h5 style="margin: 0;">IFShop Mobile</h5>
+                                        </div>
+                                        
+                                        <!-- Menu mobile -->
+                                        <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 20px;">
+                                            <div style="text-align: center;">
+                                                <div style="width: 50px; height: 50px; background: var(--ifshop-light); border-radius: 10px; display: flex; align-items: center; justify-content: center; margin: 0 auto 5px;">
+                                                    <i class="bi bi-shop" style="color: var(--ifshop-primary);"></i>
+                                                </div>
+                                                <span style="font-size: 0.7rem;">Loja</span>
+                                            </div>
+                                            <div style="text-align: center;">
+                                                <div style="width: 50px; height: 50px; background: var(--ifshop-warning-light); border-radius: 10px; display: flex; align-items: center; justify-content: center; margin: 0 auto 5px;">
+                                                    <i class="bi bi-cart" style="color: var(--ifshop-warning);"></i>
+                                                </div>
+                                                <span style="font-size: 0.7rem;">Carrinho</span>
+                                            </div>
+                                            <div style="text-align: center;">
+                                                <div style="width: 50px; height: 50px; background: #e9ecef; border-radius: 10px; display: flex; align-items: center; justify-content: center; margin: 0 auto 5px;">
+                                                    <i class="bi bi-person"></i>
+                                                </div>
+                                                <span style="font-size: 0.7rem;">Perfil</span>
+                                            </div>
+                                        </div>
+                                        
+                                        <!-- Produto em destaque -->
+                                        <div style="border: 1px solid #e9ecef; border-radius: 10px; padding: 15px; text-align: left;">
+                                            <div style="display: flex; gap: 15px; align-items: center;">
+                                                <div style="width: 60px; height: 60px; background: var(--ifshop-light); border-radius: 8px; display: flex; align-items: center; justify-content: center;">
+                                                    <i class="bi bi-tshirt" style="color: var(--ifshop-primary);"></i>
+                                                </div>
+                                                <div style="flex: 1;">
+                                                    <h6 style="margin: 0; font-size: 0.9rem;">Camiseta em Destaque</h6>
+                                                    <p style="margin: 0; font-size: 0.8rem; color: #6c757d;">Apenas R$ 40,00</p>
+                                                </div>
+                                                <button style="padding: 8px 15px; background: var(--ifshop-warning); border: none; border-radius: 15px; font-size: 0.8rem;">
+                                                    Comprar
+                                                </button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="row mt-4">
+                                <div class="col-md-4">
+                                    <div class="feature-item">
+                                        <h6><i class="bi bi-check-circle-fill text-success me-2"></i> Design Responsivo</h6>
+                                        <p class="small">Adapta-se automaticamente ao tamanho da tela</p>
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="feature-item warning">
+                                        <h6><i class="bi bi-check-circle-fill me-2"></i> Touch Optimizado</h6>
+                                        <p class="small">Botões e elementos grandes para toque fácil</p>
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="feature-item">
+                                        <h6><i class="bi bi-check-circle-fill text-success me-2"></i> Performance Mobile</h6>
+                                        <p class="small">Carregamento rápido mesmo em conexões 3G/4G</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Botões de Navegação -->
+                <div class="d-flex justify-content-between mt-5 pt-4 border-top">
+                    <a href="publico.html" class="btn-ifshop-outline">
+                        <i class="bi bi-arrow-left me-2"></i>Voltar: Público-Alvo
+                    </a>
+                    <a href="contato.html" class="btn-ifshop-warning">
+                        Próximo: Contato<i class="bi bi-arrow-right ms-2"></i>
+                    </a>
+                </div>
+            </div>
+            
+            <div class="col-lg-4">
+                <div class="sticky-top" style="top: 100px;">
+                    <!-- Sumário -->
+                    <div class="ifshop-card mb-4">
+                        <div class="ifshop-card-header">
+                            <i class="bi bi-list-ul me-2"></i>Sumário das Funcionalidades
+                        </div>
+                        <div class="ifshop-card-body">
+                            <ul class="list-unstyled mb-0">
+                                <li class="mb-2">
+                                    <a href="#tab-login" class="tab-link footer-link" data-tab="login">
+                                        <i class="bi bi-box-arrow-in-right me-2"></i>Login & Cadastro
+                                    </a>
+                                </li>
+                                <li class="mb-2">
+                                    <a href="#tab-catalogo" class="tab-link footer-link" data-tab="catalogo">
+                                        <i class="bi bi-shop me-2"></i>Catálogo de Produtos
+                                    </a>
+                                </li>
+                                <li class="mb-2">
+                                    <a href="#tab-carrinho" class="tab-link footer-link" data-tab="carrinho">
+                                        <i class="bi bi-cart me-2"></i>Carrinho de Compras
+                                    </a>
+                                </li>
+                                <li class="mb-2">
+                                    <a href="#tab-painel" class="tab-link footer-link" data-tab="painel">
+                                        <i class="bi bi-speedometer2 me-2"></i>Painéis Administrativos
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="#tab-mobile" class="tab-link footer-link" data-tab="mobile">
+                                        <i class="bi bi-phone me-2"></i>Versão Mobile
+                                    </a>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <!-- Dicas Rápidas -->
+                    <div class="ifshop-card ifshop-card-warning mb-4">
+                        <div class="ifshop-card-header ifshop-card-header-warning">
+                            <i class="bi bi-lightbulb me-2"></i>Dicas Rápidas
+                        </div>
+                        <div class="ifshop-card-body">
+                            <div class="mb-3">
+                                <h6><i class="bi bi-keyboard me-2"></i>Atalhos de Teclado</h6>
+                                <p class="small mb-0">Pressione <kbd>Ctrl</kbd> + <kbd>F</kbd> para buscar funcionalidades</p>
+                            </div>
+                            <div class="mb-3">
+                                <h6><i class="bi bi-download me-2"></i>Materiais para Download</h6>
+                                <p class="small mb-0">Baixe os tutoriais em PDF para consulta offline</p>
+                            </div>
+                            <div>
+                                <h6><i class="bi bi-question-circle me-2"></i>Precisa de Ajuda?</h6>
+                                <p class="small mb-0">Consulte nossa página de <a href="contato.html">contato</a> para suporte</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Próximas Funcionalidades -->
+                    <div class="ifshop-card">
+                        <div class="ifshop-card-header">
+                            <i class="bi bi-rocket-takeoff me-2"></i>Em Breve
+                        </div>
+                        <div class="ifshop-card-body">
+                            <ul class="list-unstyled mb-0">
+                                <li class="mb-2">
+                                    <i class="bi bi-clock text-muted me-2"></i>
+                                    <span class="small">App Mobile Nativo</span>
+                                </li>
+                                <li class="mb-2">
+                                    <i class="bi bi-clock text-muted me-2"></i>
+                                    <span class="small">Sistema de Notificações</span>
+                                </li>
+                                <li>
+                                    <i class="bi bi-clock text-muted me-2"></i>
+                                    <span class="small">Integração com PIX</span>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="ifshop-footer">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="d-flex align-items-center">
+                        <div class="ifshop-footer-logo d-flex align-items-center justify-content-center">
+                            <i class="bi bi-shop" style="font-size: 1.5rem; color: var(--ifshop-primary);"></i>
+                        </div>
+                        <div>
+                            <h5>IFShop Manual</h5>
+                            <p class="mb-0">Documentação oficial do sistema</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="row">
+                        <div class="col-6">
+                            <h6>Navegação</h6>
+                            <ul class="list-unstyled">
+                                <li><a href="index.html" class="footer-link">Início</a></li>
+                                <li><a href="introducao.html" class="footer-link">Introdução</a></li>
+                                <li><a href="projeto.html" class="footer-link">Projeto</a></li>
+                            </ul>
+                        </div>
+                        <div class="col-6">
+                            <h6>Recursos</h6>
+                            <ul class="list-unstyled">
+                                <li><a href="publico.html" class="footer-link">Público</a></li>
+                                <li><a href="funcionalidades.html" class="footer-link">Funcionalidades</a></li>
+                                <li><a href="contato.html" class="footer-link">Contato</a></li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <hr class="bg-light my-4">
+            <div class="row">
+                <div class="col-md-6">
+                    <p class="mb-0">&copy; 2024-2025 IFShop - Projeto Institucional</p>
+                </div>
+                <div class="col-md-6 text-md-end">
+                    <p class="mb-0">Página: Funcionalidades | Última atualização: Março 2025</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/main.js"></script>
+    <script>
+        // Script específico para a página de funcionalidades
+        document.addEventListener('DOMContentLoaded', function() {
+            // Sistema de filtros
+            const filterButtons = document.querySelectorAll('.filter-btn');
+            const featureItems = document.querySelectorAll('.feature-item, .funcionalidade-step');
+            
+            filterButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    const filter = this.getAttribute('data-filter');
+                    
+                    // Atualizar botão ativo
+                    filterButtons.forEach(btn => btn.classList.remove('active'));
+                    this.classList.add('active');
+                    
+                    // Filtrar itens
+                    featureItems.forEach(item => {
+                        if (filter === 'all') {
+                            item.style.display = 'flex';
+                        } else {
+                            const category = item.getAttribute('data-category') || 
+                                           item.closest('.funcionalidade-step-content')?.querySelector('small strong')?.textContent?.toLowerCase();
+                            
+                            if (category && category.includes(filter)) {
+                                item.style.display = 'flex';
+                            } else {
+                                item.style.display = 'none';
+                            }
+                        }
+                    });
+                });
+            });
+            
+            // Links do sumário para as tabs
+            const tabLinks = document.querySelectorAll('.tab-link');
+            tabLinks.forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const tabId = this.getAttribute('data-tab');
+                    
+                    // Ativar a tab correspondente
+                    document.querySelectorAll('.ifshop-tab').forEach(tab => tab.classList.remove('active'));
+                    document.querySelectorAll('.tab-content').forEach(content => content.classList.remove('active'));
+                    
+                    document.querySelector(`.ifshop-tab[data-tab="${tabId}"]`).classList.add('active');
+                    document.getElementById(`tab-${tabId}`).classList.add('active');
+                    
+                    // Scroll suave para o conteúdo
+                    document.getElementById(`tab-${tabId}`).scrollIntoView({ 
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                });
+            });
+            
+            // Sistema de dots dos steps
+            const stepDots = document.querySelectorAll('.step-dot');
+            stepDots.forEach((dot, index) => {
+                dot.addEventListener('click', function() {
+                    stepDots.forEach(d => d.classList.remove('active'));
+                    this.classList.add('active');
+                    
+                    // Aqui você pode implementar a troca de conteúdo do passo
+                    console.log(`Mostrar passo ${index + 1}`);
+                });
+            });
+            
+            // Tooltips para badges
+            const badges = document.querySelectorAll('.feature-badge');
+            badges.forEach(badge => {
+                badge.addEventListener('mouseenter', function() {
+                    const type = this.classList.contains('badge-new') ? 'Nova Funcionalidade' :
+                                this.classList.contains('badge-updated') ? 'Atualizada Recentemente' :
+                                'Mais Utilizada';
+                    
+                    // Criar tooltip (simples)
+                    this.setAttribute('title', type);
+                });
+            });
+        });
+    </script>
+</body>
+</html>

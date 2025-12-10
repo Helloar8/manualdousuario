@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sobre o Projeto - Manual IFShop</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header class="ifshop-header sticky-top">
+        <div class="container">
+            <div class="d-flex align-items-center justify-content-between">
+                <div class="d-flex align-items-center">
+                    <div class="ifshop-logo d-flex align-items-center justify-content-center">
+                        <i class="bi bi-shop" style="font-size: 2.5rem; color: var(--ifshop-primary);"></i>
+                    </div>
+                    <a href="index.html" class="ifshop-title">IFShop Manual</a>
+                </div>
+                
+                <nav class="d-none d-md-flex">
+                    <a href="index.html" class="ifshop-nav-link">Início</a>
+                    <a href="introducao.html" class="ifshop-nav-link">Introdução</a>
+                    <a href="projeto.html" class="ifshop-nav-link active">Projeto</a>
+                    <a href="publico.html" class="ifshop-nav-link">Público</a>
+                    <a href="funcionalidades.html" class="ifshop-nav-link">Funcionalidades</a>
+                    <a href="contato.html" class="ifshop-nav-link">Contato</a>
+                </nav>
+                
+                <button class="btn-ifshop-warning d-md-none" type="button" data-bs-toggle="collapse" data-bs-target="#mobileMenu">
+                    <i class="bi bi-list"></i>
+                </button>
+            </div>
+            
+            <!-- Menu Mobile -->
+            <div class="collapse mt-3" id="mobileMenu">
+                <div class="d-flex flex-column">
+                    <a href="index.html" class="ifshop-nav-link mb-2">Início</a>
+                    <a href="introducao.html" class="ifshop-nav-link mb-2">Introdução</a>
+                    <a href="projeto.html" class="ifshop-nav-link mb-2 active">Projeto</a>
+                    <a href="publico.html" class="ifshop-nav-link mb-2">Público</a>
+                    <a href="funcionalidades.html" class="ifshop-nav-link mb-2">Funcionalidades</a>
+                    <a href="contato.html" class="ifshop-nav-link">Contato</a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="container my-5">
+        <nav aria-label="breadcrumb" class="mb-4">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a href="index.html">Início</a></li>
+                <li class="breadcrumb-item"><a href="introducao.html">Introdução</a></li>
+                <li class="breadcrumb-item active">Sobre o Projeto</li>
+            </ol>
+        </nav>
+
+        <div class="row">
+            <div class="col-lg-8">
+                <h1 class="ifshop-section-title">Sobre o Projeto <span class="ifshop-warning-text">IFShop</span></h1>
+                
+                <div class="row mb-4">
+                    <div class="col-md-6">
+                        <div class="ifshop-card h-100">
+                            <div class="ifshop-card-body">
+                                <div class="text-center mb-4">
+                                    <i class="bi bi-mortarboard ifshop-icon"></i>
+                                </div>
+                                <h4>Origem e <span class="ifshop-warning-text">Propósito</span></h4>
+                                <p>Iniciado em <span class="ifshop-warning-text">2024</span>, o IFShop surge como uma solução para problemas identificados no processo tradicional de venda de camisetas de formatura.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="ifshop-card h-100">
+                            <div class="ifshop-card-body">
+                                <div class="text-center mb-4">
+                                    <i class="bi bi-gem ifshop-icon"></i>
+                                </div>
+                                <h4>Fundamentação <span class="ifshop-warning-text">Teórica</span></h4>
+                                <p>Baseado em princípios de sistemas de e-commerce que proporcionam maior controle sobre estoque, vendas e comunicação.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <h3 id="objetivos" class="mt-5">Objetivos do Sistema</h3>
+                
+                <div class="ifshop-card ifshop-card-warning">
+                    <div class="ifshop-card-header ifshop-card-header-warning">
+                        <i class="bi bi-bullseye me-2"></i> Objetivo <span class="ifshop-warning-text">Geral</span>
+                    </div>
+                    <div class="ifshop-card-body">
+                        <h4>Desenvolvimento de um sistema Web para facilitar a compra, venda e gerenciamento de produtos dos alunos concluintes do <span class="ifshop-warning-text">IFRN São Paulo do Potengi</span>.</h4>
+                    </div>
+                </div>
+                
+                <h4 class="mt-4">Objetivos Específicos</h4>
+                <div class="row mt-3">
+                    <div class="col-md-6 mb-3">
+                        <div class="d-flex">
+                            <i class="bi bi-1-circle-fill ifshop-warning-text me-3 mt-1" style="font-size: 1.5rem;"></i>
+                            <div>
+                                <strong class="ifshop-warning-text">Centralização de Informações</strong>
+                                <p class="text-muted mb-0">Criar um ponto único para divulgação de produtos</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <div class="d-flex">
+                            <i class="bi bi-2-circle-fill ifshop-warning-text me-3 mt-1" style="font-size: 1.5rem;"></i>
+                            <div>
+                                <strong class="ifshop-warning-text">Otimização de Processos</strong>
+                                <p class="text-muted mb-0">Agilizar o gerenciamento de vendas</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <div class="d-flex">
+                            <i class="bi bi-3-circle-fill ifshop-warning-text me-3 mt-1" style="font-size: 1.5rem;"></i>
+                            <div>
+                                <strong class="ifshop-warning-text">Transparência</strong>
+                                <p class="text-muted mb-0">Garantir visibilidade das arrecadações</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <div class="d-flex">
+                            <i class="bi bi-4-circle-fill ifshop-warning-text me-3 mt-1" style="font-size: 1.5rem;"></i>
+                            <div>
+                                <strong class="ifshop-warning-text">Conformidade Institucional</strong>
+                                <p class="text-muted mb-0">Adequação às normas do IFRN</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="d-flex justify-content-between mt-5">
+                    <a href="introducao.html" class="btn-ifshop-outline">
+                        <i class="bi bi-arrow-left me-2"></i>Voltar: Introdução
+                    </a>
+                    <a href="publico.html" class="btn-ifshop-warning">
+                        Próximo: Público-Alvo<i class="bi bi-arrow-right ms-2"></i>
+                    </a>
+                </div>
+            </div>
+            
+            <div class="col-lg-4">
+                <div class="sticky-top" style="top: 100px;">
+                    <div class="ifshop-card mb-4">
+                        <div class="ifshop-card-header">
+                            <i class="bi bi-bookmark me-2"></i>Nesta Página
+                        </div>
+                        <div class="ifshop-card-body">
+                            <ul class="list-unstyled">
+                                <li class="mb-2"><a href="#origem" class="footer-link">Origem do Projeto</a></li>
+                                <li class="mb-2"><a href="#objetivos" class="footer-link">Objetivos</a></li>
+                                <li><a href="#resultados" class="footer-link">Resultados Esperados</a></li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <div class="ifshop-card ifshop-card-warning">
+                        <div class="ifshop-card-header ifshop-card-header-warning">
+                            <i class="bi bi-info-circle me-2"></i>Informações Técnicas
+                        </div>
+                        <div class="ifshop-card-body">
+                            <p><strong>Tecnologias:</strong> Django, Python, MySQL</p>
+                            <p><strong>Status:</strong> Em produção</p>
+                            <p><strong>Campus:</strong> São Paulo do Potengi</p>
+                            <a href="funcionalidades.html" class="btn-ifshop btn-sm w-100 mt-2">
+                                <i class="bi bi-gear me-1"></i>Ver Funcionalidades
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="ifshop-footer">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="d-flex align-items-center">
+                        <div class="ifshop-footer-logo d-flex align-items-center justify-content-center">
+                            <i class="bi bi-shop" style="font-size: 1.5rem; color: var(--ifshop-primary);"></i>
+                        </div>
+                        <div>
+                            <h5>IFShop Manual</h5>
+                            <p class="mb-0">Documentação oficial do sistema</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="row">
+                        <div class="col-6">
+                            <h6>Navegação</h6>
+                            <ul class="list-unstyled">
+                                <li><a href="index.html" class="footer-link">Início</a></li>
+                                <li><a href="introducao.html" class="footer-link">Introdução</a></li>
+                                <li><a href="projeto.html" class="footer-link">Projeto</a></li>
+                            </ul>
+                        </div>
+                        <div class="col-6">
+                            <h6>Recursos</h6>
+                            <ul class="list-unstyled">
+                                <li><a href="publico.html" class="footer-link">Público</a></li>
+                                <li><a href="funcionalidades.html" class="footer-link">Funcionalidades</a></li>
+                                <li><a href="contato.html" class="footer-link">Contato</a></li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <hr class="bg-light my-4">
+            <div class="row">
+                <div class="col-md-6">
+                    <p class="mb-0">&copy; 2024-2025 IFShop - Projeto Institucional</p>
+                </div>
+                <div class="col-md-6 text-md-end">
+                    <p class="mb-0">Página: Sobre o Projeto</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>

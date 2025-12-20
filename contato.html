@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FAQ & Contato - Manual IFShop</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        :root {
+            --ifshop-primary: #0066cc;
+            --ifshop-warning: #ffc107;
+        }
+        
+        .faq-item {
+            margin-bottom: 15px;
+            border: 1px solid #dee2e6;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+        
+        .faq-question {
+            background: #f8f9fa;
+            padding: 15px;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-weight: 500;
+        }
+        
+        .faq-question:hover {
+            background: #e9ecef;
+        }
+        
+        .faq-answer {
+            padding: 15px;
+            display: none;
+            background: white;
+        }
+        
+        .faq-item.active .faq-answer {
+            display: block;
+        }
+        
+        .faq-item.active .bi-chevron-down {
+            transform: rotate(180deg);
+        }
+        
+        .bi-chevron-down {
+            transition: transform 0.3s;
+        }
+        
+        .contact-card {
+            border: none;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        
+        .contact-info {
+            padding: 20px;
+            background: #f8f9fa;
+            border-radius: 8px;
+        }
+        
+        .contact-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 15px;
+        }
+        
+        .icon-primary {
+            background: var(--ifshop-primary);
+            color: white;
+        }
+        
+        .icon-warning {
+            background: var(--ifshop-warning);
+            color: #212529;
+        }
+    </style>
+</head>
+<body>
+    <header class="ifshop-header sticky-top">
+        <div class="container">
+            <div class="d-flex align-items-center justify-content-between">
+                <div class="d-flex align-items-center">
+                    <div class="ifshop-logo d-flex align-items-center justify-content-center">
+                        <i class="bi bi-shop" style="font-size: 2.5rem; color: var(--ifshop-primary);"></i>
+                    </div>
+                    <a href="index.html" class="ifshop-title">IFShop Manual</a>
+                </div>
+                
+                <nav class="d-none d-md-flex">
+                    <a href="index.html" class="ifshop-nav-link">Início</a>
+                    <a href="introducao.html" class="ifshop-nav-link">Introdução</a>
+                    <a href="projeto.html" class="ifshop-nav-link">Projeto</a>
+                    <a href="publico.html" class="ifshop-nav-link">Público</a>
+                    <a href="funcionalidades.html" class="ifshop-nav-link">Funcionalidades</a>
+                    <a href="faq.html" class="ifshop-nav-link active">FAQ & Contato</a>
+                </nav>
+                
+                <button class="btn-ifshop-warning d-md-none" type="button" data-bs-toggle="collapse" data-bs-target="#mobileMenu">
+                    <i class="bi bi-list"></i>
+                </button>
+            </div>
+            
+            <div class="collapse mt-3" id="mobileMenu">
+                <div class="d-flex flex-column">
+                    <a href="index.html" class="ifshop-nav-link mb-2">Início</a>
+                    <a href="introducao.html" class="ifshop-nav-link mb-2">Introdução</a>
+                    <a href="projeto.html" class="ifshop-nav-link mb-2">Projeto</a>
+                    <a href="publico.html" class="ifshop-nav-link mb-2">Público</a>
+                    <a href="funcionalidades.html" class="ifshop-nav-link mb-2">Funcionalidades</a>
+                    <a href="faq.html" class="ifshop-nav-link mb-2 active">FAQ & Contato</a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="container my-5">
+        <nav aria-label="breadcrumb" class="mb-4">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a href="index.html">Início</a></li>
+                <li class="breadcrumb-item active">FAQ & Contato</li>
+            </ol>
+        </nav>
+
+        <div class="row">
+            <div class="col-lg-8">
+                <h1 class="mb-4" style="color: var(--ifshop-primary);">Perguntas Frequentes (FAQ)</h1>
+                
+                <p class="lead mb-4">Encontre respostas para as dúvidas mais comuns sobre o IFShop.</p>
+                
+                <!-- FAQ Section -->
+                <div class="mb-5">
+                    <div class="faq-item active">
+                        <div class="faq-question">
+                            <span>1. Como faço para me cadastrar no IFShop?</span>
+                            <i class="bi bi-chevron-down"></i>
+                        </div>
+                        <div class="faq-answer">
+                            <p>Clique em "Cadastrar" na tela de login e preencha seus dados. Você pode se cadastrar como comprador ou solicitar acesso como vendedor.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="faq-item">
+                        <div class="faq-question">
+                            <span>2. Posso comprar sem me cadastrar?</span>
+                            <i class="bi bi-chevron-down"></i>
+                        </div>
+                        <div class="faq-answer">
+                            <p>Não. É necessário ter uma conta para realizar compras no IFShop. O cadastro é rápido e gratuito.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="faq-item">
+                        <div class="faq-question">
+                            <span>3. Como recupero minha senha?</span>
+                            <i class="bi bi-chevron-down"></i>
+                        </div>
+                        <div class="faq-answer">
+                            <p>Na tela de login, clique em "Esqueci minha senha". Você receberá um email com instruções para criar uma nova senha.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="faq-item">
+                        <div class="faq-question">
+                            <span>4. Quem pode ser vendedor no IFShop?</span>
+                            <i class="bi bi-chevron-down"></i>
+                        </div>
+                        <div class="faq-answer">
+                            <p>Estudantes concluintes que tenham autorização para vender produtos institucionais. O acesso como vendedor precisa ser solicitado.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="faq-item">
+                        <div class="faq-question">
+                            <span>5. Quais formas de pagamento são aceitas?</span>
+                            <i class="bi bi-chevron-down"></i>
+                        </div>
+                        <div class="faq-answer">
+                            <p>Aceitamos cartão de crédito, PIX e boleto bancário. Todas as transações são seguras.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="faq-item">
+                        <div class="faq-question">
+                            <span>6. Como acompanho meu pedido?</span>
+                            <i class="bi bi-chevron-down"></i>
+                        </div>
+                        <div class="faq-answer">
+                            <p>Acesse "Meu Perfil" e depois "Meus Pedidos". Lá você verá o status de cada compra.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="faq-item">
+                        <div class="faq-question">
+                            <span>7. O IFShop funciona no celular?</span>
+                            <i class="bi bi-chevron-down"></i>
+                        </div>
+                        <div class="faq-answer">
+                            <p>Sim! O site é totalmente responsivo e funciona perfeitamente em smartphones e tablets.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="faq-item">
+                        <div class="faq-question">
+                            <span>8. Como faço para adicionar produtos como vendedor?</span>
+                            <i class="bi bi-chevron-down"></i>
+                        </div>
+                        <div class="faq-answer">
+                            <p>Após ter acesso como vendedor, acesse o painel administrativo e clique em "Adicionar Produto". Preencha as informações e fotos.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Botões de Navegação -->
+                <div class="d-flex justify-content-between mt-5 pt-4 border-top">
+                    <a href="funcionalidades.html" class="btn btn-outline-primary">
+                        <i class="bi bi-arrow-left me-2"></i>Voltar: Funcionalidades
+                    </a>
+                </div>
+            </div>
+            
+            <!-- Sidebar de Contato -->
+            <div class="col-lg-4">
+                <div class="contact-card mb-4">
+                    <div class="card-header bg-primary text-white">
+                        <i class="bi bi-person-lines-fill me-2"></i>Meus Contatos
+                    </div>
+                    <div class="card-body">
+                        <p>Entre em contato comigo para:</p>
+                        <ul class="mb-4">
+                            <li>Dúvidas sobre o sistema</li>
+                            <li>Problemas técnicos</li>
+                            <li>Sugestões de melhoria</li>
+                            <li>Suporte ao usuário</li>
+                        </ul>
+                        
+                        <!-- =========================================== -->
+                        <!-- ADICIONE SEUS DADOS DE CONTATO AQUI ABAIXO -->
+                        <!-- =========================================== -->
+                        <div class="contact-info mb-3">
+                            <div class="d-flex align-items-center mb-3">
+                                <div class="contact-icon icon-primary">
+                                    <i class="bi bi-person"></i>
+                                </div>
+                                <div>
+                                    <strong>Eugênio Urbano, Helloar Costa e Milleny Jamily</strong>
+                                    <p class="mb-0 small">Desenvolvedores/Responsáveis pelo IFShop</p>
+                                </div>
+                            </div>
+                            
+                            <div class="d-flex align-items-center mb-3">
+                                <div class="contact-icon icon-warning">
+                                    <i class="bi bi-envelope"></i>
+                                </div>
+                                <div>
+                                    <strong>Email</strong>
+                                    <p class="mb-0">urbano.medeiros@escolar.ifrn.edu.br</p>
+                                    <p class="mb-0">c.helloar@escolar.ifrn.edu.br</p>
+                                    <p class="mb-0">milleny.jamily@escolar.ifrn.edu.br</p>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- =========================================== -->
+                        <!-- FIM DOS SEUS DADOS DE CONTATO -->
+                        <!-- =========================================== -->
+                        
+                        <div class="alert alert-warning mt-3">
+                            <i class="bi bi-info-circle me-2"></i>
+                            <small>Respondo emails em até 24 horas úteis.</small>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <div class="card-header" style="background: var(--ifshop-warning);">
+                        <i class="bi bi-question-circle me-2"></i>Não encontrou sua resposta?
+                    </div>
+                    <div class="card-body">
+                        <p class="small">Entre em contato diretamente usando as informações acima.</p>
+                        <a href="#contact" class="btn btn-warning btn-sm w-100" onclick="scrollToContact()">
+                            <i class="bi bi-chat-left-text me-1"></i>Ver Contatos
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="ifshop-footer">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-6">
+                    <p class="mb-0">&copy; 2024-2025 IFShop - Manual do Usuário</p>
+                </div>
+                <div class="col-md-6 text-md-end">
+                    <p class="mb-0">Página: FAQ & Contato | Suporte Técnico</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Sistema de FAQ (accordion)
+        document.querySelectorAll('.faq-question').forEach(question => {
+            question.addEventListener('click', function() {
+                const faqItem = this.parentElement;
+                faqItem.classList.toggle('active');
+            });
+        });
+        
+        // Função para scroll suave para a seção de contato
+        function scrollToContact() {
+            const contactSection = document.querySelector('.contact-card');
+            if (contactSection) {
+                contactSection.scrollIntoView({ 
+                    behavior: 'smooth',
+                    block: 'start'
+                });
+                
+                // Destaque visual
+                contactSection.style.boxShadow = '0 0 0 3px rgba(255, 193, 7, 0.5)';
+                setTimeout(() => {
+                    contactSection.style.boxShadow = '';
+                }, 1500);
+            }
+        }
+        
+        // Abre a primeira pergunta por padrão
+        document.querySelector('.faq-item').classList.add('active');
+        
+        // Adiciona IDs para navegação
+        document.querySelectorAll('.faq-item').forEach((item, index) => {
+            const question = item.querySelector('.faq-question span');
+            const id = 'pergunta-' + (index + 1);
+            item.id = id;
+            
+            // Adiciona link para cópia da pergunta
+            question.addEventListener('click', function(e) {
+                if (e.target === this) {
+                    const url = window.location.href.split('#')[0] + '#' + id;
+                    navigator.clipboard.writeText(url).then(() => {
+                        const originalText = this.textContent;
+                        this.textContent = '✓ Link copiado!';
+                        setTimeout(() => {
+                            this.textContent = originalText;
+                        }, 2000);
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>

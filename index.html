@@ -4,419 +4,47 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Manual do Usuário - IFShop</title>
-    <!-- Bootstrap 5 CSS -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-    <!-- Bootstrap Icons -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css" rel="stylesheet">
-    <!-- Font Awesome -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
     <style>
         :root {
             --ifshop-primary: #0066cc;
-            --ifshop-secondary: #3399ff;
-            --ifshop-light: #e6f2ff;
-            --ifshop-dark: #004d99;
-            --ifshop-warning: #f1c12e;
-            --ifshop-warning-light: #fff3cd;
-            --ifshop-gray: #6c757d;
-            --ifshop-light-gray: #f8f9fa;
-            --ifshop-white: #ffffff;
+            --ifshop-warning: #ffc107;
         }
         
-        body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background-color: #f8f9fa;
-            color: #333;
-            padding-top: 0;
-        }
-        
-        /* Header Style - Baseado no IFShop */
-        .ifshop-header {
-            background: linear-gradient(135deg, var(--ifshop-primary) 0%, var(--ifshop-dark) 100%);
+        .hero-section {
+            background: linear-gradient(135deg, var(--ifshop-primary), #004a99);
             color: white;
-            padding: 1.5rem 0;
-            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            padding: 80px 0;
+            border-radius: 0 0 20px 20px;
+            margin-bottom: 40px;
         }
         
-        .ifshop-logo {
-            width: 80px;
-            height: 80px;
-            border-radius: 10px;
-            background-color: white;
-            padding: 5px;
-            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
-        }
-        
-        .ifshop-title {
-            font-size: 2rem;
-            font-weight: bold;
-            color: white;
-            text-decoration: none;
-            margin-left: 15px;
-        }
-        
-        .ifshop-title:hover {
-            color: var(--ifshop-light);
-        }
-        
-        /* Botões no estilo IFShop */
-        .btn-ifshop {
-            background-color: var(--ifshop-primary);
-            border-color: var(--ifshop-primary);
-            color: white;
-            border-radius: 50px;
-            padding: 10px 25px;
-            font-weight: 500;
-            transition: all 0.3s;
-            box-shadow: 0 4px 6px rgba(0, 102, 204, 0.2);
-        }
-        
-        .btn-ifshop:hover {
-            background-color: var(--ifshop-dark);
-            border-color: var(--ifshop-dark);
-            transform: translateY(-2px);
-            box-shadow: 0 6px 12px rgba(0, 102, 204, 0.3);
-        }
-        
-        .btn-ifshop-warning {
-            background-color: var(--ifshop-warning);
-            border-color: var(--ifshop-warning);
-            color: #212529;
-            border-radius: 50px;
-            padding: 10px 25px;
-            font-weight: 600;
-            transition: all 0.3s;
-            box-shadow: 0 4px 6px rgba(255, 193, 7, 0.2);
-        }
-        
-        .btn-ifshop-warning:hover {
-            background-color: #e0a800;
-            border-color: #d39e00;
-            transform: translateY(-2px);
-            box-shadow: 0 6px 12px rgba(255, 193, 7, 0.3);
-        }
-        
-        .btn-ifshop-outline {
-            background-color: transparent;
-            border: 2px solid var(--ifshop-primary);
-            color: var(--ifshop-primary);
-            border-radius: 50px;
-            padding: 10px 25px;
-            font-weight: 500;
-            transition: all 0.3s;
-        }
-        
-        .btn-ifshop-outline:hover {
-            background-color: var(--ifshop-primary);
-            color: white;
-            transform: translateY(-2px);
-        }
-        
-        /* Cards Style */
-        .ifshop-card {
+        .card-simple {
             border: none;
-            border-radius: 15px;
-            overflow: hidden;
-            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
-            transition: all 0.3s;
-            background-color: white;
-            margin-bottom: 25px;
-            border-top: 5px solid var(--ifshop-primary);
-        }
-        
-        .ifshop-card:hover {
-            transform: translateY(-8px);
-            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.12);
-        }
-        
-        .ifshop-card-warning {
-            border-top: 5px solid var(--ifshop-warning);
-        }
-        
-        .ifshop-card-header {
-            background-color: var(--ifshop-primary);
-            color: white;
-            padding: 20px;
-            font-weight: 600;
-            font-size: 1.2rem;
-            border-bottom: none;
-        }
-        
-        .ifshop-card-header-warning {
-            background-color: var(--ifshop-warning);
-            color: #212529;
-        }
-        
-        .ifshop-card-body {
-            padding: 25px;
-        }
-        
-        /* Hero Section */
-        .ifshop-hero {
-            background: linear-gradient(135deg, var(--ifshop-primary) 0%, var(--ifshop-dark) 100%);
-            color: white;
-            padding: 5rem 0;
-            margin-bottom: 3rem;
-            position: relative;
-            overflow: hidden;
-        }
-        
-        .ifshop-hero::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            right: 0;
-            width: 40%;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
             height: 100%;
-            background-image: radial-gradient(circle at 70% 50%, rgba(255, 255, 255, 0.1) 0%, transparent 70%);
         }
         
-        .ifshop-hero-title {
-            font-size: 2.8rem;
-            font-weight: 700;
-            margin-bottom: 1.5rem;
+        .card-simple:hover {
+            transform: translateY(-5px);
         }
         
-        .ifshop-hero-subtitle {
-            font-size: 1.3rem;
-            opacity: 0.95;
-            margin-bottom: 2rem;
-            max-width: 700px;
-        }
-        
-        /* Seções e Títulos */
-        .ifshop-section-title {
-            color: var(--ifshop-primary);
-            font-weight: 700;
-            margin-bottom: 2rem;
-            padding-bottom: 15px;
-            position: relative;
-            display: inline-block;
-        }
-        
-        .ifshop-section-title::after {
-            content: '';
-            position: absolute;
-            bottom: 0;
-            left: 0;
-            width: 100%;
-            height: 4px;
-            background-color: var(--ifshop-secondary);
-            border-radius: 2px;
-        }
-        
-        /* Destaques com Amarelo */
-        .ifshop-highlight {
-            background-color: var(--ifshop-light);
-            border-left: 5px solid var(--ifshop-primary);
-            padding: 20px 25px;
-            border-radius: 10px;
-            margin: 25px 0;
-        }
-        
-        .ifshop-highlight-warning {
-            background-color: var(--ifshop-warning-light);
-            border-left: 5px solid var(--ifshop-warning);
-            color: #856404;
-            padding: 20px 25px;
-            border-radius: 10px;
-            margin: 25px 0;
-        }
-        
-        .ifshop-highlight-warning h5 {
-            color: var(--ifshop-warning);
-            font-weight: 600;
-        }
-        
-        /* Badges */
-        .ifshop-badge {
-            background-color: var(--ifshop-secondary);
-            color: white;
-            padding: 6px 18px;
-            border-radius: 20px;
-            font-size: 0.9rem;
-            font-weight: 600;
-            display: inline-block;
-            margin: 5px;
-        }
-        
-        .ifshop-badge-warning {
-            background-color: var(--ifshop-warning);
-            color: #212529;
-            padding: 6px 18px;
-            border-radius: 20px;
-            font-size: 0.9rem;
-            font-weight: 600;
-            display: inline-block;
-            margin: 5px;
-        }
-        
-        /* Footer */
-        .ifshop-footer {
-            background-color: #343a40;
-            color: white;
-            padding: 2.5rem 0;
-            margin-top: 4rem;
-            border-top: 5px solid var(--ifshop-primary);
-        }
-        
-        .ifshop-footer-logo {
-            width: 40px;
-            height: 40px;
-            border-radius: 8px;
-            background-color: white;
-            padding: 3px;
-            margin-right: 15px;
-        }
-        
-        /* Ícones */
-        .ifshop-icon {
+        .card-icon {
             font-size: 2.5rem;
             color: var(--ifshop-primary);
             margin-bottom: 15px;
         }
         
-        .ifshop-icon-warning {
-            font-size: 2.5rem;
+        .card-icon-warning {
             color: var(--ifshop-warning);
-            margin-bottom: 15px;
-        }
-        
-        /* Timeline */
-        .ifshop-timeline {
-            position: relative;
-            padding-left: 40px;
-            margin: 30px 0;
-        }
-        
-        .ifshop-timeline::before {
-            content: '';
-            position: absolute;
-            left: 20px;
-            top: 0;
-            bottom: 0;
-            width: 3px;
-            background: linear-gradient(to bottom, var(--ifshop-primary), var(--ifshop-secondary));
-        }
-        
-        .ifshop-timeline-item {
-            position: relative;
-            margin-bottom: 35px;
-            padding-left: 25px;
-        }
-        
-        .ifshop-timeline-item::before {
-            content: '';
-            position: absolute;
-            left: -18px;
-            top: 8px;
-            width: 18px;
-            height: 18px;
-            border-radius: 50%;
-            background-color: var(--ifshop-primary);
-            border: 3px solid white;
-            box-shadow: 0 0 0 3px var(--ifshop-primary);
-        }
-        
-        /* Navegação */
-        .ifshop-nav {
-            background-color: rgba(255, 255, 255, 0.1);
-            backdrop-filter: blur(10px);
-            border-radius: 15px;
-            padding: 10px;
-            margin: 20px 0;
-        }
-        
-        .ifshop-nav-link {
-            color: white;
-            padding: 10px 20px;
-            border-radius: 50px;
-            margin: 0 5px;
-            text-decoration: none;
-            transition: all 0.3s;
-        }
-        
-        .ifshop-nav-link:hover, .ifshop-nav-link.active {
-            background-color: rgba(255, 255, 255, 0.2);
-            color: white;
-        }
-        
-        /* Tabelas */
-        .ifshop-table {
-            background-color: white;
-            border-radius: 10px;
-            overflow: hidden;
-            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
-        }
-        
-        .ifshop-table thead th {
-            background-color: var(--ifshop-primary);
-            color: white;
-            border: none;
-            padding: 15px;
-        }
-        
-        .ifshop-table tbody td {
-            padding: 15px;
-            border-color: #f1f1f1;
-        }
-        
-        
-        
-        /* Listas com Ícones Amarelos */
-        .ifshop-list-warning li {
-            padding-left: 30px;
-            position: relative;
-            margin-bottom: 10px;
-        }
-        
-        .ifshop-list-warning li:before {
-            content: '✓';
-            position: absolute;
-            left: 0;
-            color: var(--ifshop-warning);
-            font-weight: bold;
-            font-size: 1.2rem;
-        }
-        
-        /* Animações */
-        .fade-in-up {
-            animation: fadeInUp 0.8s ease-out;
-        }
-        
-        @keyframes fadeInUp {
-            from { opacity: 0; transform: translateY(30px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-        
-        /* Scroll suave */
-        html {
-            scroll-behavior: smooth;
-        }
-        
-        /* Responsividade */
-        @media (max-width: 768px) {
-            .ifshop-hero-title {
-                font-size: 2rem;
-            }
-            
-            .ifshop-hero-subtitle {
-                font-size: 1.1rem;
-            }
-            
-            .ifshop-logo {
-                width: 60px;
-                height: 60px;
-            }
-            
-            .ifshop-title {
-                font-size: 1.5rem;
-            }
         }
     </style>
 </head>
 <body>
-    <!-- Header -->
     <header class="ifshop-header sticky-top">
         <div class="container">
             <div class="d-flex align-items-center justify-content-between">
@@ -424,15 +52,16 @@
                     <div class="ifshop-logo d-flex align-items-center justify-content-center">
                         <i class="bi bi-shop" style="font-size: 2.5rem; color: var(--ifshop-primary);"></i>
                     </div>
-                    <a href="#inicio" class="ifshop-title">IFShop Manual</a>
+                    <a href="index.html" class="ifshop-title">IFShop Manual</a>
                 </div>
                 
                 <nav class="d-none d-md-flex">
-                    <a href="#introducao" class="ifshop-nav-link">Introdução</a>
-                    <a href="#projeto" class="ifshop-nav-link">Projeto</a>
-                    <a href="#publico" class="ifshop-nav-link">Público</a>
-                    <a href="#objetivos" class="ifshop-nav-link">Objetivos</a>
-                    <a href="#contato" class="ifshop-nav-link">Contato</a>
+                    <a href="index.html" class="ifshop-nav-link active">Início</a>
+                    <a href="introducao.html" class="ifshop-nav-link">Introdução</a>
+                    <a href="projeto.html" class="ifshop-nav-link">Projeto</a>
+                    <a href="publico.html" class="ifshop-nav-link">Público</a>
+                    <a href="funcionalidades.html" class="ifshop-nav-link">Funcionalidades</a>
+                    <a href="contato.html" class="ifshop-nav-link">Contato</a>
                 </nav>
                 
                 <button class="btn-ifshop-warning d-md-none" type="button" data-bs-toggle="collapse" data-bs-target="#mobileMenu">
@@ -440,325 +69,148 @@
                 </button>
             </div>
             
-            <!-- Menu Mobile -->
             <div class="collapse mt-3" id="mobileMenu">
                 <div class="d-flex flex-column">
-                    <a href="#introducao" class="ifshop-nav-link mb-2">Introdução</a>
-                    <a href="#projeto" class="ifshop-nav-link mb-2">Projeto</a>
-                    <a href="#publico" class="ifshop-nav-link mb-2">Público</a>
-                    <a href="#objetivos" class="ifshop-nav-link mb-2">Objetivos</a>
-                    <a href="#contato" class="ifshop-nav-link">Contato</a>
+                    <a href="index.html" class="ifshop-nav-link mb-2 active">Início</a>
+                    <a href="introducao.html" class="ifshop-nav-link mb-2">Introdução</a>
+                    <a href="projeto.html" class="ifshop-nav-link mb-2">Projeto</a>
+                    <a href="publico.html" class="ifshop-nav-link mb-2">Público</a>
+                    <a href="funcionalidades.html" class="ifshop-nav-link mb-2">Funcionalidades</a>
+                    <a href="contato.html" class="ifshop-nav-link">Contato</a>
                 </div>
             </div>
         </div>
     </header>
 
-    <!-- Hero Section -->
-    <section class="ifshop-hero" id="inicio">
+    <div class="hero-section">
         <div class="container">
             <div class="row align-items-center">
-                <div class="col-lg-8 fade-in-up">
-                    <h1 class="ifshop-hero-title">Manual do Usuário <span class="ifshop-warning-text">IFShop</span></h1>
-                    <p class="ifshop-hero-subtitle">
-                        Plataforma Web de e-commerce institucional do <strong class="ifshop-warning-text">IFRN Campus São Paulo do Potengi</strong>. 
-                        Sistema desenvolvido para modernizar processos de venda e arrecadação estudantil.
-                    </p>
-                    <a href="#introducao" class="btn-ifshop-warning me-3">
-                        <i class="bi bi-book me-2"></i>Começar a Ler
+                <div class="col-lg-8">
+                    <h1 class="display-5 fw-bold mb-3">Manual do Usuário <span style="color: #ffc107;">IFShop</span></h1>
+                    <p class="lead mb-4">Aprenda a usar a plataforma de e-commerce institucional do IFRN Campus São Paulo do Potengi.</p>
+                    <a href="introducao.html" class="btn btn-warning btn-lg me-3">
+                        <i class="bi bi-play-circle me-2"></i>Começar a Ler
                     </a>
-                    <a href="#contato" class="btn-ifshop-outline">
-                        <i class="bi bi-info-circle me-2"></i>Contato
+                    <a href="funcionalidades.html" class="btn btn-outline-light btn-lg">
+                        <i class="bi bi-laptop me-2"></i>Ver Funcionalidades
                     </a>
                 </div>
                 <div class="col-lg-4 text-center d-none d-lg-block">
-                    <i class="bi bi-shop-window ifshop-icon-warning" style="font-size: 10rem; opacity: 0.9;"></i>
+                    <i class="bi bi-book" style="font-size: 8rem; opacity: 0.8;"></i>
                 </div>
             </div>
         </div>
-    </section>
+    </div>
 
-    <!-- Conteúdo Principal -->
-    <main class="container">
-        <!-- Introdução -->
-        <section id="introducao" class="mb-5 fade-in-up">
-            <h2 class="ifshop-section-title">Introdução ao <span class="ifshop-warning-text">IFShop</span></h2>
-            <div class="row">
-                <div class="col-lg-8">
-                    <p>O <strong class="ifshop-warning-text">IFShop</strong> é uma plataforma Web de e-commerce institucional desenvolvida para atender especificamente às necessidades da comunidade do <strong>IFRN Campus São Paulo do Potengi</strong>. O sistema foi concebido como uma solução tecnológica para organizar e agilizar tanto a divulgação quanto o gerenciamento das vendas de produtos estudantis, com ênfase inicial nas camisetas de formatura.</p>
-                    
-                    <div class="ifshop-highlight-warning">
-                        <h5><i class="bi bi-exclamation-triangle-fill me-2"></i> Informação <span class="ifshop-warning-text">Importante</span></h5>
-                        <p class="mb-0">Conforme estabelecido na Organização Didática do IFRN, qualquer arrecadação de recursos feita por estudantes é considerada uma falta disciplinar, caso não esteja respaldada por autorização formal. O IFShop atende exclusivamente à demanda por produtos cuja comercialização tenha sido devidamente autorizada pela gestão do campus, garantindo conformidade com as normas institucionais.</p>
-                    </div>
-                    
-                    <p>O projeto foi apresentado durante a <strong class="ifshop-warning-text">IV Expotec do Campus SPP</strong> em 2024, onde despertou grande interesse do corpo discente para uma solução institucional unificada que moderniza os processos de venda e arrecadação de recursos estudantis.</p>
-                </div>
-                <div class="col-lg-4">
-                    <div class="ifshop-card ifshop-card-warning">
-                        <div class="ifshop-card-header ifshop-card-header-warning">
-                            <i class="bi bi-lightbulb me-2"></i>Características <span class="ifshop-warning-text">Principais</span>
-                        </div>
-                        <div class="ifshop-card-body">
-                            <ul class="ifshop-list-warning mb-0">
-                                <li class="mb-2">Plataforma centralizada de informações</li>
-                                <li class="mb-2">Gestão organizada de vendas</li>
-                                <li>Conformidade com normas institucionais</li>
-                                <li class="mb-2">Transparência nos processos</li>
-                                <li>Otimização de tempo e recursos</li>
-                            </ul>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- Sobre o Projeto -->
-        <section id="projeto" class="mb-5 fade-in-up">
-            <h2 class="ifshop-section-title">Sobre o Projeto <span class="ifshop-warning-text">IFShop</span></h2>
-            
-            <div class="row mb-4">
-                <div class="col-md-6">
-                    <div class="ifshop-card h-100">
-                        <div class="ifshop-card-body">
-                            <div class="text-center mb-4">
-                                <i class="bi bi-mortarboard ifshop-icon"></i>
-                            </div>
-                            <h4 class="card-title">Origem e <span class="ifshop-warning-text">Propósito</span></h4>
-                            <p class="card-text">Iniciado em <span class="ifshop-warning-text">2024</span>, o IFShop surge como uma solução para problemas identificados no processo tradicional de venda de camisetas de formatura. O projeto visa desenvolver uma plataforma Web que centralize informações e otimize processos tradicionalmente dispersos em canais informais digitais e físicos.</p>
-                            <p>Após o desenvolvimento de uma versão beta e coleta de feedback dos usuários durante testes com a comunidade estudantil, o projeto avança agora para uma etapa de ampliação com melhorias e implementação de novas funcionalidades.</p>
-                        </div>
-                    </div>
-                </div>
-                <div class="col-md-6">
-                    <div class="ifshop-card h-100">
-                        <div class="ifshop-card-body">
-                            <div class="text-center mb-4">
-                                <i class="bi bi-gem ifshop-icon-warning"></i>
-                            </div>
-                            <h4 class="card-title">Fundamentação <span class="ifshop-warning-text">Teórica</span></h4>
-                            <p class="card-text">O IFShop está fundamentado em princípios de sistemas de e-commerce que proporcionam maior controle sobre estoque, vendas e comunicação com os clientes. A criação de soluções digitais voltadas para a gestão de vendas em ambientes escolares está alinhada às diretrizes de inovação educacional e incentivo ao empreendedorismo promovidas pelo IFRN.</p>
-                            <p>A plataforma se consolida como uma ferramenta que integra tecnologia, educação e práticas empreendedoras para responder de maneira eficiente às demandas reais dos estudantes.</p>
-                        </div>
-                    </div>
-                </div>
-            </div>
-            
-            <div class="ifshop-card ifshop-card-warning">
-                <div class="ifshop-card-header ifshop-card-header-warning">
-                    <i class="bi bi-book me-2"></i> Base Legal e <span class="ifshop-warning-text">Institucional</span>
-                </div>
-                <div class="ifshop-card-body">
-                    <div class="row">
-                        <div class="col-md-8">
-                            <p>O IFShop opera em estrita conformidade com as normativas institucionais do IFRN, especialmente no que diz respeito à arrecadação de recursos estudantis:</p>
-                            <div class="ifshop-warning-bg mb-3">
-                                <strong class="ifshop-warning-text">✓ Autorização formal:</strong> Todos os produtos comercializados possuem autorização da direção do campus
-                            </div>
-                            <div class="ifshop-warning-bg mb-3">
-                                <strong class="ifshop-warning-text">✓ Transparência:</strong> Controle completo das vendas e arrecadações
-                            </div>
-                            <div class="ifshop-warning-bg mb-3">
-                                <strong class="ifshop-warning-text">✓ Conformidade:</strong> Adequação à Organização Didática do IFRN (2025)
-                            </div>
-                            <div class="ifshop-warning-bg">
-                                <strong class="ifshop-warning-text">✓ Gestão responsável:</strong> Sistema que previne práticas informais não autorizadas
-                            </div>
-                        </div>
-                        <div class="col-md-4 text-center">
-                            <i class="bi bi-shield-check ifshop-icon-warning"></i>
-                            <p class="mt-3"><strong class="ifshop-warning-text">Sistema autorizado</strong> e regulamentado</p>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- Público-Alvo -->
-        <section id="publico" class="mb-5 fade-in-up">
-            <h2 class="ifshop-section-title">Público-Alvo do <span class="ifshop-warning-text">IFShop</span></h2>
-            
-            <p>O IFShop tem como público-alvo principal a comunidade do <strong>Campus IFRN São Paulo do Potengi (SPP)</strong>, com ênfase inicial nos discentes, mas com potencial expansão para toda a comunidade institucional.</p>
-            
-            <div class="row mb-4">
-                <div class="col-md-6">
-                    <div class="ifshop-card h-100">
-                        <div class="ifshop-card-body">
-                            <div class="text-center mb-3">
-                                <i class="bi bi-people-fill ifshop-icon"></i>
-                            </div>
-                            <h4 class="card-title text-center">Estudantes <span class="ifshop-warning-text">Concluintes</span></h4>
-                            <p class="card-text">Turmas em processo de formatura que utilizam o sistema para:</p>
-                            <ul class="ifshop-list-warning">
-                                <li class="mb-1">Organizar vendas de camisetas e outros produtos</li>
-                                <li class="mb-1">Gerenciar encomendas de forma centralizada</li>
-                                <li class="mb-1">Controlar arrecadações com transparência</li>
-                                <li>Divulgar produtos em plataforma oficial</li>
-                            </ul>
-                            <div class="mt-3">
-                                <span class="ifshop-badge">Público Primário</span>
-                                <span class="ifshop-badge-warning">Gestores das Vendas</span>
-                            </div>
-                        </div>
-                    </div>
-                </div>
+    <main class="container my-5">
+        <div class="row mb-5">
+            <div class="col-lg-8">
+                <h2 class="mb-4">Bem-vindo ao Manual do IFShop</h2>
+                <p class="lead">Este manual foi criado para ajudar alunos, professores e colaboradores a usar a plataforma IFShop de forma eficiente.</p>
                 
-                <div class="col-md-6">
-                    <div class="ifshop-card ifshop-card-warning h-100">
-                        <div class="ifshop-card-body">
-                            <div class="text-center mb-3">
-                                <i class="bi bi-cart-check ifshop-icon-warning"></i>
-                            </div>
-                            <h4 class="card-title text-center">Compradores da <span class="ifshop-warning-text">Comunidade</span></h4>
-                            <p class="card-text">Todos os interessados em adquirir produtos estudantis autorizados:</p>
-                            <ul class="ifshop-list-warning">
-                                <li class="mb-1">Estudantes de outros cursos e semestres</li>
-                                <li class="mb-1">Servidores do campus (professores e técnicos)</li>
-                                <li class="mb-1">Famílias de estudantes</li>
-                                <li>Comunidade externa vinculada ao IFRN</li>
-                            </ul>
-                            <div class="mt-3">
-                                <span class="ifshop-badge-warning">Público Secundário</span>
-                                <span class="ifshop-badge">Consumidores</span>
-                            </div>
-                        </div>
+                <div class="alert alert-warning mt-4">
+                    <i class="bi bi-info-circle me-2"></i>
+                    <strong>Como usar:</strong> Navegue pelas seções usando o menu acima ou os cards abaixo.
+                </div>
+            </div>
+            <div class="col-lg-4">
+                <div class="card card-simple">
+                    <div class="card-body">
+                        <h5 class="card-title"><i class="bi bi-clock-history me-2"></i>Última Atualização</h5>
+                        <p><strong>Versão:</strong> 2.1</p>
+                        <p><strong>Data:</strong> Março 2025</p>
+                        <a href="contato.html" class="btn btn-primary btn-sm">
+                            <i class="bi bi-chat-dots me-1"></i>Reportar Erro
+                        </a>
                     </div>
                 </div>
             </div>
-        </section>
+        </div>
 
-        <!-- Objetivos -->
-        <section id="objetivos" class="mb-5 fade-in-up">
-            <h2 class="ifshop-section-title">Objetivos do Sistema <span class="ifshop-warning-text">IFShop</span></h2>
-            
-            <div class="row mb-4">
-                <div class="col-md-12">
-                    <div class="ifshop-card ifshop-card-warning">
-                        <div class="ifshop-card-header ifshop-card-header-warning">
-                            <i class="bi bi-bullseye me-2"></i> Objetivo <span class="ifshop-warning-text">Geral</span>
-                        </div>
-                        <div class="ifshop-card-body">
-                            <h4>Desenvolvimento de um sistema Web para facilitar a compra, venda e gerenciamento de produtos dos alunos concluintes do <span class="ifshop-warning-text">IFRN São Paulo do Potengi</span>.</h4>
-                            <p class="mt-3">Este objetivo central orienta todas as funcionalidades e decisões de desenvolvimento do IFShop, garantindo que a plataforma atenda efetivamente às necessidades identificadas na comunidade estudantil.</p>
-                        </div>
+        <h3 class="text-center mb-5">Conteúdo do Manual</h3>
+        
+        <div class="row">
+            <div class="col-md-6 col-lg-4 mb-4">
+                <div class="card card-simple text-center h-100">
+                    <div class="card-body">
+                        <i class="bi bi-info-circle card-icon"></i>
+                        <h4 class="card-title">Introdução</h4>
+                        <p class="card-text">Conheça o IFShop e seu propósito institucional.</p>
+                        <a href="introducao.html" class="btn btn-outline-primary">Ler Introdução</a>
                     </div>
                 </div>
             </div>
             
+            <div class="col-md-6 col-lg-4 mb-4">
+                <div class="card card-simple text-center h-100">
+                    <div class="card-body">
+                        <i class="bi bi-mortarboard card-icon"></i>
+                        <h4 class="card-title">Sobre o Projeto</h4>
+                        <p class="card-text">Detalhes sobre o desenvolvimento do projeto.</p>
+                        <a href="projeto.html" class="btn btn-outline-primary">Ver Projeto</a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-md-6 col-lg-4 mb-4">
+                <div class="card card-simple text-center h-100">
+                    <div class="card-body">
+                        <i class="bi bi-people card-icon-warning"></i>
+                        <h4 class="card-title">Público-Alvo</h4>
+                        <p class="card-text">Quem usa o IFShop e para quem foi desenvolvido.</p>
+                        <a href="publico.html" class="btn btn-warning">Ver Público</a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-md-6 col-lg-4 mb-4">
+                <div class="card card-simple text-center h-100">
+                    <div class="card-body">
+                        <i class="bi bi-laptop card-icon"></i>
+                        <h4 class="card-title">Funcionalidades</h4>
+                        <p class="card-text">Todas as funcionalidades passo a passo.</p>
+                        <a href="funcionalidades.html" class="btn btn-outline-primary">Ver Funcionalidades</a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-md-6 col-lg-4 mb-4">
+                <div class="card card-simple text-center h-100">
+                    <div class="card-body">
+                        <i class="bi bi-bullseye card-icon"></i>
+                        <h4 class="card-title">Objetivos</h4>
+                        <p class="card-text">Metas e resultados esperados do sistema.</p>
+                        <a href="projeto.html#objetivos" class="btn btn-outline-primary">Ver Objetivos</a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-md-6 col-lg-4 mb-4">
+                <div class="card card-simple text-center h-100">
+                    <div class="card-body">
+                        <i class="bi bi-telephone card-icon-warning"></i>
+                        <h4 class="card-title">Contato</h4>
+                        <p class="card-text">Dúvidas ou suporte técnico.</p>
+                        <a href="contato.html" class="btn btn-warning">Ver Contatos</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="ifshop-footer">
+        <div class="container">
             <div class="row">
                 <div class="col-md-6">
-                    <div class="ifshop-card h-100">
-                        <div class="ifshop-card-body">
-                            <h4 class="card-title"><i class="bi bi-check-circle text-primary me-2"></i> Objetivos <span class="ifshop-warning-text">Específicos</span></h4>
-                            <div class="mt-3">
-                                <div class="d-flex mb-3">
-                                    <i class="bi bi-1-circle-fill ifshop-warning-text me-3 mt-1" style="font-size: 1.5rem;"></i>
-                                    <div>
-                                        <strong class="ifshop-warning-text">Centralização de Informações</strong>
-                                        <p class="text-muted mb-0">Criar um ponto único para divulgação de produtos, modelos, tamanhos, preços e prazos.</p>
-                                    </div>
-                                </div>
-                                <div class="d-flex mb-3">
-                                    <i class="bi bi-2-circle-fill ifshop-warning-text me-3 mt-1" style="font-size: 1.5rem;"></i>
-                                    <div>
-                                        <strong class="ifshop-warning-text">Otimização de Processos</strong>
-                                        <p class="text-muted mb-0">Agilizar o gerenciamento de vendas, encomendas e pagamentos.</p>
-                                    </div>
-                                </div>
-                                <div class="d-flex mb-3">
-                                    <i class="bi bi-3-circle-fill ifshop-warning-text me-3 mt-1" style="font-size: 1.5rem;"></i>
-                                    <div>
-                                        <strong class="ifshop-warning-text">Transparência e Controle</strong>
-                                        <p class="text-muted mb-0">Garantir visibilidade completa das arrecadações e conformidade normativa.</p>
-                                    </div>
-                                </div>
-                                <div class="d-flex">
-                                    <i class="bi bi-4-circle-fill ifshop-warning-text me-3 mt-1" style="font-size: 1.5rem;"></i>
-                                    <div>
-                                        <strong class="ifshop-warning-text">Fortalecimento Institucional</strong>
-                                        <p class="text-muted mb-0">Promover práticas empreendedoras alinhadas à educação tecnológica.</p>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
+                    <p class="mb-0">&copy; 2024-2025 IFShop - Manual do Usuário</p>
                 </div>
-                
-                <div class="col-md-6">
-                    <div class="ifshop-card ifshop-card-warning h-100">
-                        <div class="ifshop-card-body">
-                            <h4 class="card-title"><i class="bi bi-graph-up ifshop-warning-text me-2"></i> Resultados <span class="ifshop-warning-text">Esperados</span></h4>
-                            <div class="mt-3">
-                                <div class="d-flex align-items-center mb-3">
-                                    <i class="bi bi-check-square-fill ifshop-warning-text me-3" style="font-size: 1.5rem;"></i>
-                                    <div>
-                                        <strong class="ifshop-warning-text">Plataforma Funcional</strong>
-                                        <p class="text-muted mb-0">Sistema de e-commerce customizado para estudantes concluintes</p>
-                                    </div>
-                                </div>
-                                <div class="d-flex align-items-center mb-3">
-                                    <i class="bi bi-check-square-fill ifshop-warning-text me-3" style="font-size: 1.5rem;"></i>
-                                    <div>
-                                        <strong class="ifshop-warning-text">Organização Aprimorada</strong>
-                                        <p class="text-muted mb-0">Maior controle financeiro e logístico das vendas</p>
-                                    </div>
-                                </div>
-                                <div class="d-flex align-items-center mb-3">
-                                    <i class="bi bi-check-square-fill ifshop-warning-text me-3" style="font-size: 1.5rem;"></i>
-                                    <div>
-                                        <strong class="ifshop-warning-text">Facilidade de Uso</strong>
-                                        <p class="text-muted mb-0">Processo simplificado de divulgação e compra</p>
-                                    </div>
-                                </div>
-                                <div class="d-flex align-items-center">
-                                    <i class="bi bi-check-square-fill ifshop-warning-text me-3" style="font-size: 1.5rem;"></i>
-                                    <div>
-                                        <strong class="ifshop-warning-text">Escalabilidade</strong>
-                                        <p class="text-muted mb-0">Possibilidade de aplicação em outros campi do IFRN</p>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
+                <div class="col-md-6 text-md-end">
+                    <p class="mb-0">Versão 2.1 | Atualizado: Março 2025</p>
                 </div>
             </div>
-        </section>
+        </div>
+    </footer>
 
-        <!-- Contato -->
-        <section id="contato" class="mb-5 fade-in-up">
-            <h2 class="ifshop-section-title">Contato e <span class="ifshop-warning-text">Suporte</span></h2>
-            
-            <div class="row">
-                <div class="col-md-8">
-                    <p>Para mais informações sobre o projeto IFShop ou para relatar problemas/sugestões:</p>
-                    
-                    <div class="row">
-                        <div class="col-md-6 mb-3">
-                            <div class="ifshop-card h-100">
-                                <div class="ifshop-card-body text-center">
-                                    <i class="bi bi-envelope-fill ifshop-icon"></i>
-                                    <h5 class="mt-3">E-mail <span class="ifshop-warning-text">Institucional</span></h5>
-                                    <p class="mb-0">ifshop@ifrn.edu.br</p>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="col-md-6 mb-3">
-                            <div class="ifshop-card ifshop-card-warning h-100">
-                                <div class="ifshop-card-body text-center">
-                                    <i class="bi bi-geo-alt-fill ifshop-icon-warning"></i>
-                                    <h5 class="mt-3">Localização <span class="ifshop-warning-text">Principal</span></h5>
-                                    <p class="mb-0">IFRN Campus São Paulo do Potengi</p>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                    
-                    <div class="ifshop-highlight-warning">
-                        <h5><i class="bi bi-clock-history me-2"></i> Tempo de <span class="ifshop-warning-text">Resposta</span></h5>
-                        <p class="mb-0">A equipe do IFShop se compromete a responder todas as consultas em até <strong class="ifshop-warning-text">48 horas úteis</strong>. Para questões urgentes, recomendamos contato direto com a coordenação do campus.</p>
-                    </div>
-                </div>
-                
-                <div class="col-md-4">
-                    <div class="ifshop-card ifshop-card-warning">
-                        <div class="ifshop-card-header ifshop-card-header-warning">
-                            <i class="bi bi-info-circle me-2"></
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
